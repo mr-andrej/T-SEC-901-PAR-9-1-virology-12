@@ -30,7 +30,7 @@ Flow: `feature/<name>` -> PR to `testing` -> validate in the lab -> PR to `devel
 
 - Nothing is pushed directly to `main`, `develop`, or `testing` - everything goes through a pull request.
 - Every PR requires 1 approving review from a teammate (not the author) before merging.
-- `main` only accepts PRs from `develop`; `develop` only accepts PRs from `testing`. Enforced by the `pr-gate` workflow + required status check (see below).
+- `testing` only accepts PRs from `feature/*`; `develop` only accepts PRs from `testing`; `main` only accepts PRs from `develop`. Enforced by the `pr-gate` workflow + required status check (see below).
 - `main` is tagged at each milestone (`v0.1-brut`, `v0.2-tls`, ...).
 - Nothing merges to `develop` without having run in the lab on `testing` first.
 - Every member commits at least twice (project requirement) - small, frequent, meaningful commits.

@@ -5,12 +5,18 @@ name: PR source gate
 
 on:
   pull_request:
-    branches: [main, develop]
+    branches: [main, develop, testing]
 
 jobs:
   pr-source-gate:
     runs-on: ubuntu-latest
     steps:
+      - name: testing only accepts feature branches
+        if: github.base_ref == 'testing' && !startsWith(github.head_ref, 'feature/')
+        run: |
+          echo "::error::testing only accepts feature branches (got ${{ github.head_ref }})"
+          exit 1
+
       - name: main only accepts develop
         if: github.base_ref == 'main' && github.head_ref != 'develop'
         run: |
